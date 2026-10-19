@@ -4,8 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DoIReallyHaveToMakeDifferentMixinsForEachThingIWantToMixInto",
-    "TheMixThatHold",
-    "TheMixThatSteals"
+    "TheMixThatHold"
   ],
   "injectors": {
     "defaultRequire": 1

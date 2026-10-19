@@ -2,11 +2,9 @@ package net.flugi.whiteboards;
 
 import net.fabricmc.api.ModInitializer;
 
+import net.flugi.whiteboards.event.ModEvents;
 import net.flugi.whiteboards.item.ModItems;
 import net.flugi.whiteboards.sounds.CustomSounds;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.sound.SoundEvent;
 import net.minecraft.util.Identifier;
 
 import org.slf4j.Logger;
@@ -21,7 +19,7 @@ public class BigBoards implements ModInitializer {
 
 		ModItems.init();
 		CustomSounds.init();
-
+		ModEvents.init();
 
 		LOGGER.info("big chat is listening");
 	}
