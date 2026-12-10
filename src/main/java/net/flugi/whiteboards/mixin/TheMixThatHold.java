@@ -1,14 +1,14 @@
 package net.flugi.whiteboards.mixin;
 
 
-
+import net.flugi.whiteboards.BigBoards;
 import net.flugi.whiteboards.item.custom.WhiteboardItem;
 import net.minecraft.client.model.ModelPart;
 import net.minecraft.client.render.entity.model.*;
 import net.minecraft.client.render.entity.state.BipedEntityRenderState;
+import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Arm;
-import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -18,16 +18,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(BipedEntityModel.class)
 public abstract class TheMixThatHold<T extends BipedEntityRenderState> {
 
-    @Final
     @Shadow public ModelPart rightArm;
-    @Final
     @Shadow public ModelPart leftArm;
 
 
     @Shadow public abstract ModelPart getArm(Arm arm);
 
     @Inject(
-            method = "positionRightArm(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V",
+            method = "Lnet/minecraft/client/render/entity/model/BipedEntityModel;positionRightArm(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V",
             at = @At("TAIL")
     )
     private void beholdMyConfusion(T state, CallbackInfo ci)  {
@@ -70,12 +68,20 @@ public abstract class TheMixThatHold<T extends BipedEntityRenderState> {
 
 
     @Inject(
-            method = "animateArms(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V",
+            method = "Lnet/minecraft/client/render/entity/model/BipedEntityModel;animateArms(Lnet/minecraft/client/render/entity/state/BipedEntityRenderState;)V",
             at = @At("HEAD"),
             cancellable = true
     )
-    protected void animateArms(T state, CallbackInfo ci) {
-        if ( state.getMainHandItemStack().getItem() instanceof WhiteboardItem) {
+    protected void setAngles(T state, CallbackInfo ci) {
+        Arm OFFARM = switch (state.mainArm) {
+            case LEFT -> Arm.RIGHT;
+            case RIGHT -> Arm.LEFT;
+        };
+
+        ItemStack heldStack = state.getMainHandItemStack();
+        ItemStack offStack = state.getItemStackForArm(OFFARM);
+
+        if ( heldStack.getItem() instanceof WhiteboardItem || offStack.getItem() instanceof WhiteboardItem ) {
             ci.cancel();
         }
     }
