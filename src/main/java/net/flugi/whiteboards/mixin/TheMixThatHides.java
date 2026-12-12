@@ -1,36 +1,38 @@
 package net.flugi.whiteboards.mixin;
 
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.flugi.whiteboards.item.custom.WhiteboardItem;
-import net.minecraft.client.render.command.OrderedRenderCommandQueue;
-import net.minecraft.client.render.entity.PlayerEntityRenderer;
-import net.minecraft.client.render.entity.state.PlayerEntityRenderState;
-import net.minecraft.client.render.state.CameraRenderState;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.Arm;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+//import net.minecraft.client.renderer.state.CameraRenderState;
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(PlayerEntityRenderer.class)
+@Mixin(AvatarRenderer.class)
 public class TheMixThatHides {
 
     @Inject(
-            method = "renderLabelIfPresent(Lnet/minecraft/client/render/entity/state/PlayerEntityRenderState;Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/command/OrderedRenderCommandQueue;Lnet/minecraft/client/render/state/CameraRenderState;)V",
+            method = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
             at = @At("HEAD"),
             cancellable = true)
-    protected void renderLabelIfPresent(PlayerEntityRenderState playerEntityRenderState, MatrixStack matrixStack, OrderedRenderCommandQueue orderedRenderCommandQueue, CameraRenderState cameraRenderState, CallbackInfo ci) {
-
-        Arm OFFARM = switch (playerEntityRenderState.mainArm) {
-            case LEFT -> Arm.RIGHT;
-            case RIGHT -> Arm.LEFT;
+    protected void submitNameDisplay(
+            AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, net.minecraft.client.renderer.state.level.CameraRenderState camera, CallbackInfo ci
+    ) {
+        HumanoidArm OFFARM = switch (state.mainArm) {
+            case LEFT -> HumanoidArm.RIGHT;
+            case RIGHT -> HumanoidArm.LEFT;
         };
 
-        ItemStack heldStack = playerEntityRenderState.getMainHandItemStack();
-        ItemStack offStack = playerEntityRenderState.getItemStackForArm(OFFARM);
+        ItemStack heldStack = state.getMainHandItemStack();
+        ItemStack offStack = state.getUseItemStackForArm(OFFARM);
 
-        if (((heldStack.getItem() instanceof WhiteboardItem && playerEntityRenderState.isUsingItem) || offStack.getItem() instanceof WhiteboardItem ) && !playerEntityRenderState.isInSneakingPose ) {
+        if (((heldStack.getItem() instanceof WhiteboardItem && state.isUsingItem) || offStack.getItem() instanceof WhiteboardItem ) && !state.isCrouching ) {
             ci.cancel();
         }
     }

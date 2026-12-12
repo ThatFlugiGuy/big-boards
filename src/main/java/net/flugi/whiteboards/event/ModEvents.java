@@ -16,11 +16,11 @@ public class ModEvents {
 
         ServerMessageEvents.ALLOW_CHAT_MESSAGE.register((message, sender, params) ->{
 
-            if (sender.getMainHandStack().getItem() instanceof WhiteboardItem ) {
-                sender.getMainHandStack().set(ModDataComponentTypes.WHITEBOARD_TEXT, message.getContent().getLiteralString());
+            if (sender.getMainHandItem().getItem() instanceof WhiteboardItem ) {
+                sender.getMainHandItem().set(ModDataComponentTypes.WHITEBOARD_TEXT, message.decoratedContent().tryCollapseToString());
                 sender.playSound(CustomSounds.WRITE, 0.5f, (8-r.nextInt(3))/10f);
 
-                BigBoards.LOGGER.info("["+sender.getName().getString()+"]: "+ message.getContent().getString());
+                BigBoards.LOGGER.info("["+sender.getName().getString()+"]: "+ message.decoratedContent().getString());
 
                 return false;
             }

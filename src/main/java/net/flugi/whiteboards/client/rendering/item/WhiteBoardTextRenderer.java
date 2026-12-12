@@ -5,25 +5,10 @@ package net.flugi.whiteboards.client.rendering.item;
 import com.mojang.serialization.MapCodec;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.render.RenderLayers;
-import net.minecraft.client.render.command.ModelCommandRenderer;
-import net.minecraft.client.render.command.OrderedRenderCommandQueue;
-import net.minecraft.client.render.item.ItemRenderer;
-import net.minecraft.client.render.item.model.special.SpecialModelRenderer;
-import net.minecraft.client.texture.SpriteHolder;
-import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.item.ItemDisplayContext;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
 import net.minecraft.util.Unit;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
-import net.minecraft.client.render.item.ItemRenderState;
-
 import java.util.function.Consumer;
 /*
 @Environment(EnvType.CLIENT)

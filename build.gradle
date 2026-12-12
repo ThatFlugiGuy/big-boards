@@ -1,7 +1,13 @@
 plugins {
-	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	//id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+	id("dev.kikugie.loom-back-compat")
 	id 'maven-publish'
 }
+
+base {
+	archivesName.set("big-boards+${property('minecraft_version') as String}")
+}
+
 
 repositories {
 	// Add repositories to retrieve artifacts from in here.
@@ -18,13 +24,15 @@ fabricApi {
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
-	minecraft "com.mojang:minecraft:${project.minecraft_version}"
-	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	//minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	//mappings loom.officialMojangMappings()
+	//modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	minecraft "com.mojang:minecraft:${property('minecraft_version') as String}"
+	loomx.applyMojangMappings()
+	modImplementation "net.fabricmc:fabric-loader:${property('loader_version') as String}"
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
-	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	//modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	modImplementation "net.fabricmc.fabric-api:fabric-api:${property('fabric_api_version') as String}"
 }
 
 processResources {
@@ -32,7 +40,9 @@ processResources {
 	inputs.property "version", version
 
 	filesMatching("fabric.mod.json") {
-		expand "version": version
+		//expand "version": version
+		expand "version": version,
+				"minecraft_version": "${sc.current.version as String}"
 	}
 }
 

@@ -1,17 +1,18 @@
 package net.flugi.whiteboards;
 
+import com.mojang.serialization.MapCodec;
 import net.fabricmc.api.ClientModInitializer;
 import net.flugi.whiteboards.client.rendering.item.WhiteboardRenderer;
-import net.minecraft.client.render.item.ItemRenderer;
-import net.minecraft.client.render.item.model.special.SpecialModelRenderer;
-import net.minecraft.client.render.item.model.special.SpecialModelTypes;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import net.minecraft.resources.Identifier;
 
 public class BigBoardsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
 
-        SpecialModelTypes.ID_MAPPER.put(Identifier.of(BigBoards.MOD_ID, "test"), WhiteboardRenderer.Unbaked.MAP_CODEC);
-
-    }
+        SpecialModelRenderers.ID_MAPPER.put(
+                Identifier.fromNamespaceAndPath(BigBoards.MOD_ID, "test"),
+                WhiteboardRenderer.Unbaked.MAP_CODEC);
+        }
 }
