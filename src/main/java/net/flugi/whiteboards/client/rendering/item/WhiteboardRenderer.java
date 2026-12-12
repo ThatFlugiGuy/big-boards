@@ -41,7 +41,7 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
     }
 
     //? if >1.21.11 {
-    @Override
+    /*@Override
     public void submit(@org.jspecify.annotations.Nullable String argument, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
 
         poseStack.pushPose();
@@ -76,9 +76,10 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
 
         poseStack.popPose();
     }
-    //? } else
+    *///? } else
 
-
+    // yo uh im not really done with this,,, dont mind it yet i didnt really know how multiversioning works
+    // so now i need to put the old thing back but idrw wanna do that rn and stuff
 
     @Nullable
     @Override
