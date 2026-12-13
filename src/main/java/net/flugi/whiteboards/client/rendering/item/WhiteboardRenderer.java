@@ -25,7 +25,11 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
     public static final WhiteboardRenderer INSTANCE = new WhiteboardRenderer();
     private final Minecraft client = Minecraft.getInstance();
 
+    //? if <26.1 {
     public record Unbaked(Identifier texture) implements SpecialModelRenderer.Unbaked {
+    //?} else {
+    /*public record Unbaked(Identifier texture) implements SpecialModelRenderer.Unbaked<String> {
+    *///?}
 
         public static final MapCodec<WhiteboardRenderer.Unbaked> MAP_CODEC = Identifier.CODEC.fieldOf("texture")
                 .xmap(WhiteboardRenderer.Unbaked::new, WhiteboardRenderer.Unbaked::texture);
@@ -33,7 +37,11 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
 
 
         @Override
-        public @Nullable SpecialModelRenderer<?> bake(BakingContext context) {
+        //? if <26.1 {
+        public @Nullable SpecialModelRenderer bake(BakingContext context) {
+        //?} else {
+        /*public @Nullable SpecialModelRenderer<String> bake(BakingContext context) {
+        *///?}
 
             return new WhiteboardRenderer();
         }
