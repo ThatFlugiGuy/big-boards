@@ -23,7 +23,7 @@ public class BigBoardsClient implements ClientModInitializer {
         SpecialModelRenderers.ID_MAPPER.put(
                 Identifier.fromNamespaceAndPath(BigBoards.MOD_ID, "test"),
                 WhiteboardRenderer.Unbaked.MAP_CODEC);
-        }
+
         //?} else {
         /*Registry.register(ClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, "test", WhiteboardRenderer.Unbaked.MAP_CODEC);
         *///?}
