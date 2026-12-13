@@ -2,10 +2,10 @@ package net.flugi.whiteboards.item;
 
 
 //? if >1.21.11 {
-/*import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-*///? }else {
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-//? }
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+//? }else {
+/*import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+*///? }
 import net.flugi.whiteboards.BigBoards;
 import net.flugi.whiteboards.component.ModDataComponentTypes;
 import net.flugi.whiteboards.item.custom.WhiteboardItem;
@@ -33,12 +33,12 @@ public class ModItems {
 
     public static void init() {
         //? if >1.21.11 {
-        /*CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((itemGroup) -> itemGroup.accept((ModItems.WHITEBOARD)));
-        *///? } else {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        //? } else {
+        /*ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register((itemGroup) -> itemGroup.accept((ModItems.WHITEBOARD)));
-        //? }
+        *///? }
     }
 
 }

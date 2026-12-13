@@ -6,10 +6,10 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 //? if >1.21.11 {
-/*import net.minecraft.client.renderer.state.level.CameraRenderState;
-*///? } else {
-import net.minecraft.client.renderer.state.CameraRenderState;
-//? }
+import net.minecraft.client.renderer.state.level.CameraRenderState;
+//? } else {
+/*import net.minecraft.client.renderer.state.CameraRenderState;
+*///? }
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -22,17 +22,17 @@ public class TheMixThatHides {
 
     @Inject(
             //? if >1.21.11 {
-            /*method = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
-            *///?} else{
-            method = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;submitNameTag(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
-            //? }
+            method = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
+            //?} else{
+            /*method = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;submitNameTag(Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/CameraRenderState;)V",
+            *///? }
             at = @At("HEAD"),
             cancellable = true)
             //? if >1.21.11 {
-    /*protected void submitNameDisplay(
-            *///?} else{
-    protected void submitNameTag(
-            //? }
+    protected void submitNameDisplay(
+            //?} else{
+    /*protected void submitNameTag(
+            *///? }
             AvatarRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera, CallbackInfo ci
     ) {
         HumanoidArm OFFARM = switch (state.mainArm) {

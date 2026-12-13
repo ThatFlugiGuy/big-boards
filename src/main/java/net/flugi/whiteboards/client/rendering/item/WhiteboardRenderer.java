@@ -26,10 +26,10 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
     private final Minecraft client = Minecraft.getInstance();
 
     //? if <26.1 {
-    public record Unbaked(Identifier texture) implements SpecialModelRenderer.Unbaked {
-    //?} else {
-    /*public record Unbaked(Identifier texture) implements SpecialModelRenderer.Unbaked<String> {
-    *///?}
+    /*public record Unbaked(Identifier texture) implements SpecialModelRenderer.Unbaked {
+    *///?} else {
+    public record Unbaked(Identifier texture) implements SpecialModelRenderer.Unbaked<String> {
+    //?}
 
         public static final MapCodec<WhiteboardRenderer.Unbaked> MAP_CODEC = Identifier.CODEC.fieldOf("texture")
                 .xmap(WhiteboardRenderer.Unbaked::new, WhiteboardRenderer.Unbaked::texture);
@@ -37,10 +37,10 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
 
         @Override
         //? if <26.1 {
-        public @Nullable SpecialModelRenderer bake(BakingContext context) {
-        //?} else {
-        /*public @Nullable SpecialModelRenderer<String> bake(BakingContext context) {
-        *///?}
+        /*public @Nullable SpecialModelRenderer bake(BakingContext context) {
+        *///?} else {
+        public @Nullable SpecialModelRenderer<String> bake(BakingContext context) {
+        //?}
 
             return new WhiteboardRenderer();
         }
@@ -52,16 +52,16 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
     }
 
     //? if >1.21.11 {
-    /*@Override
+    @Override
     public void submit(@org.jspecify.annotations.Nullable String object, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
 
-        *///? } else {
+        //? } else {
 
-    @Override
+    /*@Override
     public void submit(@org.jspecify.annotations.Nullable String object, ItemDisplayContext itemDisplayContext, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, int overlayCoords, boolean hasFoil, int outlineColor) {
 
 
-        //? }
+        *///? }
 
         poseStack.pushPose();
         //matrices.scale(-1/10.8f,-1/10.8f,1/16f);

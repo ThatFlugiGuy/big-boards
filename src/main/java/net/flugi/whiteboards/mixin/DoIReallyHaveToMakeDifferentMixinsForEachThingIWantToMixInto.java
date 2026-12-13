@@ -33,7 +33,7 @@ public class DoIReallyHaveToMakeDifferentMixinsForEachThingIWantToMixInto<S exte
         ItemStack offStack = armedEntityRenderState.getUseItemStackForArm(OFFARM);
 
         //? if <26.3 {
-        if (heldStack.getItem() instanceof WhiteboardItem && armedEntityRenderState.ticksUsingItem(armedEntityRenderState.mainArm) > 0 && !armedEntityRenderState.isDiscrete) {
+        /*if (heldStack.getItem() instanceof WhiteboardItem && armedEntityRenderState.ticksUsingItem(armedEntityRenderState.mainArm) > 0 && !armedEntityRenderState.isDiscrete) {
             matrixStack.mulPose(Axis.XP.rotationDegrees(135f));
             matrixStack.mulPose(Axis.YP.rotationDegrees(10F));
             matrixStack.mulPose(Axis.ZN.rotationDegrees(17.0f));
@@ -45,9 +45,9 @@ public class DoIReallyHaveToMakeDifferentMixinsForEachThingIWantToMixInto<S exte
             matrixStack.translate(0.5, 0.95, 0.5f);
 
         }
-        //? } else {
+        *///? } else {
 
-        /*if (heldStack.getItem() instanceof WhiteboardItem && armedEntityRenderState.ticksUsingItem(armedEntityRenderState.mainArm) > 0 && !armedEntityRenderState.isDiscrete) {
+        if (heldStack.getItem() instanceof WhiteboardItem && armedEntityRenderState.ticksUsingItem(armedEntityRenderState.mainArm) > 0 && !armedEntityRenderState.isDiscrete) {
             matrixStack.rotate(Axis.XP, 135 * (float) (Math.PI / 180.0));
             matrixStack.rotate(Axis.YP, 10 * (float) (Math.PI / 180.0));
             matrixStack.rotate(Axis.ZN, 17 * (float) (Math.PI / 180.0));
@@ -59,7 +59,7 @@ public class DoIReallyHaveToMakeDifferentMixinsForEachThingIWantToMixInto<S exte
             matrixStack.translate(0.5, 0.95, 0.5f);
 
         }
-        *///? }
+        //? }
 
     }
 
