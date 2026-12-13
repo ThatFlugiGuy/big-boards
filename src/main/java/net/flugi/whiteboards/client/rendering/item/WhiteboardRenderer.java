@@ -8,7 +8,7 @@ import net.flugi.whiteboards.component.ModDataComponentTypes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.special.BedSpecialRenderer;
+//import net.minecraft.client.renderer.special.BedSpecialRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -33,7 +33,6 @@ public class WhiteboardRenderer implements SpecialModelRenderer<String> {
 
         public static final MapCodec<WhiteboardRenderer.Unbaked> MAP_CODEC = Identifier.CODEC.fieldOf("texture")
                 .xmap(WhiteboardRenderer.Unbaked::new, WhiteboardRenderer.Unbaked::texture);
-
 
 
         @Override
