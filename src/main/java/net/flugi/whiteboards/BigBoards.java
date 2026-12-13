@@ -2,6 +2,7 @@ package net.flugi.whiteboards;
 
 import net.fabricmc.api.ModInitializer;
 
+import net.flugi.whiteboards.component.ModDataComponentTypes;
 import net.flugi.whiteboards.event.ModEvents;
 import net.flugi.whiteboards.item.ModItems;
 import net.flugi.whiteboards.sounds.CustomSounds;
